@@ -1,0 +1,45 @@
+# Autonomous Airboat - ArduPilot Rover/Boat Parameters (Unidirectional ESC)
+# Mode: Differential Thrust (Left = SERVO1, Right = SERVO3)
+# Use when ESCs support forward thrust ONLY (common on brushless air propellers).
+#
+# NOTE: All controller gains below are initial SITL baseline values.
+#       Re-tune after importing final SolidWorks mass, CG, inertia, and thrust curve.
+
+# --- Vehicle Frame ---
+FRAME_CLASS     2       # Boat (Rover Boat mode)
+FRAME_TYPE      0       # Default skid/differential steering
+
+# --- Differential Thrust Servo Mapping ---
+SERVO1_FUNCTION 73      # ThrottleLeft  (port / left air propeller)
+SERVO3_FUNCTION 74      # ThrottleRight (starboard / right air propeller)
+
+# Unidirectional PWM bounds [us]: 1000 us = stop, 2000 us = full forward thrust
+SERVO1_MIN      1000    # [us]
+SERVO1_TRIM     1000    # [us]
+SERVO1_MAX      2000    # [us]
+SERVO3_MIN      1000    # [us]
+SERVO3_TRIM     1000    # [us]
+SERVO3_MAX      2000    # [us]
+
+# --- Cruise & Waypoint Defaults ---
+CRUISE_SPEED    2.0     # [m/s]
+CRUISE_THROTTLE 40      # [%]
+WP_RADIUS       3.0     # [m]
+WP_SPEED        2.0     # [m/s]
+
+# --- Pivot Turn (disabled: no reverse thrust available) ---
+PIVOT_TURN_ANGLE 0      # [deg] 0 disables pivot-in-place turns
+
+# --- Initial Conservative Airboat PID Gains (SITL baseline - re-tune on final model) ---
+ATC_STR_RAT_P   0.25
+ATC_STR_RAT_I   0.05
+ATC_STR_RAT_D   0.02
+ATC_STR_RAT_FF  0.20
+
+ATC_SPEED_P     0.20
+ATC_SPEED_I     0.10
+ATC_SPEED_D     0.00
+
+# --- Safety ---
+# SITL ONLY — MUST set ARMING_CHECK 1 on real hardware
+ARMING_CHECK    0

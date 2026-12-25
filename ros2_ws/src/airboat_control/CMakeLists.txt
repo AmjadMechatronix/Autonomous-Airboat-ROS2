@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.8)
+project(airboat_control)
+find_package(ament_cmake REQUIRED)
+find_package(ament_cmake_python REQUIRED)
+ament_python_install_package(${PROJECT_NAME})
+install(PROGRAMS scripts/control_node.py scripts/ekf_node.py scripts/esp32_bridge_node.py scripts/sim3dof_node.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

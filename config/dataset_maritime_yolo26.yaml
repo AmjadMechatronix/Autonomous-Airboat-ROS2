@@ -1,0 +1,48 @@
+# Autonomous Airboat - Maritime Object Detection Dataset Configuration (YOLO26n)
+# Document ID: AIRBOAT-DS-001 | Classes unified from Engineering Study (pp. 77-78)
+# Target Model: Ultralytics YOLO26n (~2.4M params) | Fallback: YOLO11n
+
+# --- Dataset Paths (edit on training workstation / Colab / Linux host) ---
+path: ./datasets/boat_dataset
+train: images/train
+val: images/val
+test: images/test
+
+# --- Frozen 7-Class Maritime Taxonomy ---
+names:
+  0: Person               # SeaDronesSee v2 (swimmer / person on boat) + field images
+  1: Boat                 # SeaDronesSee v2 (small/medium boats) + field images
+  2: Ship                 # SeaShips + McShips (commercial / fishing / cargo vessels)
+  3: JetSki               # SeaDronesSee v2 (jetski)
+  4: Buoy                 # SeaDronesSee v2 (buoy)
+  5: LifeSavingEquipment  # SeaDronesSee v2 (life-saving appliances)
+  6: FloatingObject       # Field-collected debris / logs / uncategorized floating hazards
+
+# --- Recommended Data Split Policy ---
+# - Keep official SeaDronesSee v2 train/val/test split (8,930 / 1,547 / 3,750).
+#   DO NOT place unlabeled SeaDronesSee test images into train/val.
+# - For additional SIYI ZR10 field video frames: split 80% / 10% / 10% BY VIDEO SESSION
+#   (never random frame-by-frame split, to avoid data leakage).
+# - Source mapping reminders:
+#     SeaDronesSee v2 -> swimmer->0, boat->1, jetski->3, buoy->4, life-saving->5
+#     SeaShips (verify archive size: 7,000 vs 31,455) -> vessel classes->2
+#     McShips (conditional on license/access) -> ship classes->2
+
+# --- Recommended Training Hyperparameters (Ultralytics CLI reference) ---
+# yolo detect train model=yolo26n.pt data=config/dataset_maritime_yolo26.yaml \
+#   imgsz=416 epochs=100 patience=20 batch=16 device=0 cos_lr=True
+training_recommendations:
+  model: "yolo26n.pt"
+  fallback_model: "yolo11n.pt"
+  imgsz: 416            # [px] matches Jetson Nano 4GB TensorRT FP16 deployment size
+  epochs: 100           # range: 50-80 small dataset, 150-200 large merged dataset
+  patience: 20          # early stopping
+  optimizer: "auto"
+  export_target:
+    host_onnx: "yolo export model=best.pt format=onnx imgsz=416 simplify=True opset=12"
+    jetson_nano_jp4_note: >-
+      Legacy Jetson Nano 4GB (JetPack 4.6 / TensorRT 8.2) may reject newer operators
+      during direct on-device PT->engine export. Export to ONNX on a host machine first
+      and compile with trtexec (--fp16) on the Nano, OR use the official Docker image
+      ultralytics/ultralytics:latest-jetson-jetpack4. If any YOLO26n layer fails on
+      TensorRT 8.2, fall back to yolo11n.pt using the same 7-class dataset YAML.

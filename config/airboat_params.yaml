@@ -1,0 +1,163 @@
+# Autonomous Airboat - Unified Project Parameters (Single Source of Truth)
+# Document ID: AIRBOAT-CFG-001 | Version: 2.0 (Jetson Nano 4GB + YOLO26n)
+# Units: Strict SI units encoded in key suffixes (_m, _mm, _m2, _m3, _kg, _kg_m3, _n, _ms, _deg, _s, _us, _v, _a, _w, _wh)
+# Source: 86-page Engineering Study PDF + Boat02_R28_Checked_AR.step + ECO-001 (Jetson Nano) + ECO-002 (YOLO26n)
+
+meta:
+  project_name: "Autonomous Airboat (Catamaran, Twin Air-Propeller)"
+  cad_reference: "Boat02_R28_Checked_AR.step"
+  cad_body_count: 347
+  cad_interference_volume_mm3: 0.0
+  coordinate_frame_body: "FLU (+X forward, +Y left/port, +Z up)"
+  coordinate_frame_world: "ENU (East-North-Up)"
+  coordinate_frame_ardupilot: "NED (North-East-Down)"
+
+hull:
+  length_m: 1.80                     # [m] stern X=0 to bow X=1.80
+  stern_section_m: 0.45              # [m] X in [0.00, 0.45]
+  cylinder_section_m: 0.75           # [m] X in [0.45, 1.20]
+  bow_section_m: 0.60                # [m] X in [1.20, 1.80]
+  pontoon_diameter_m: 0.22           # [m] cylinder outer diameter (R=0.11 m)
+  pontoon_spacing_m: 0.75            # [m] center-to-center (Y = +/-0.375 m)
+  clear_gap_m: 0.53                  # [m] S - D = 0.75 - 0.22
+  beam_m: 0.97                       # [m] overall width S + D
+  chambers_per_pontoon: 3
+  fabric_model: "Dejia DCW1250 PVC"
+  fabric_areal_mass_kg_m2: 1.250     # [kg/m^2]
+  geometric_volume_both_l: 104.64    # [L]
+  skin_area_both_m2: 2.1298          # [m^2]
+  skin_mass_both_kg: 2.6623          # [kg] fabric skin only (excludes valves/baffles/glue)
+
+mass_and_hydrostatics:
+  scenario: "200W solar baseline"
+  mass_listed_kg: 14.1987            # [kg] listed study baseline (before Jetson Nano ECO delta)
+  mass_target_max_kg: 15.0           # [kg] design ceiling
+  mass_margin_listed_kg: 0.8013      # [kg] 15.0 - 14.1987
+  cg_stern_bottom_m: [0.74034, 0.00019, 0.24191]  # [m] from stern X=0, centerline Y=0, bottom Z=0
+  water_density_kg_m3: 1025.56       # [kg/m^3] Al-Hodeidah winter (30.2 degC, 40.2 PSU)
+  air_density_kg_m3: 1.18            # [kg/m^3] sensitivity: [1.15, 1.225]
+  water_kinematic_visc_m2_s: 8.46e-7 # [m^2/s] Al-Hodeidah winter
+  gravity_m_s2: 9.81                 # [m/s^2]
+  draft_static_m: 0.04450            # [m] 44.50 mm at 14.1987 kg
+  lwl_m: 1.5115                      # [m] waterline length
+  wetted_area_m2: 0.5589             # [m^2] both pontoons
+  waterplane_area_m2: 0.4721         # [m^2] both pontoons
+  displacement_l: 13.845             # [L]
+  lcb_m: 0.74727                     # [m]
+  kb_m: 0.02703                      # [m]
+  it_m4: 0.06747                     # [m^4]
+  il_m4: 0.07405                     # [m^4]
+  gm_t_m: 4.6584                     # [m] transverse metacentric height
+  gm_l_m: 5.1340                     # [m] longitudinal metacentric height
+  k33_n_m: 4749.76                   # [N/m] heave restoring stiffness
+  k44_nm_rad: 648.87                 # [N*m/rad] roll restoring stiffness
+  k55_nm_rad: 715.11                 # [N*m/rad] pitch restoring stiffness
+  avs_deg: 70.49                     # [deg] angle of vanishing stability
+  gz_max_m: 0.360                    # [m] at ~5.50 deg
+
+environment_hodeidah_winter:
+  wind_10m_ms: 5.33                  # [m/s] published Al-Hodeidah winter average
+  wind_ref_height_m: 0.30            # [m] nominal boat height above still water
+  roughness_length_m: 0.0001         # [m] z0 assumption
+  wind_correction_factor: 0.695424   # [-] ln(0.30/z0)/ln(10/z0)
+  wind_0_30m_ms: 3.707               # [m/s] wind speed at Z=0.30 m
+  current_ms: 0.50                   # [m/s] sensitivity: [0.0, 0.25, 0.50, 1.00]
+  hs_m: 0.50                         # [m] significant wave height
+  wave_period_s: 5.0                 # [s] sensitivity: [3.0, 5.0, 8.0]
+  form_factor_k: 0.2508              # [-] viscous pressure form factor (R_VP = k * R_F)
+  aero_kx_m2: 0.185471               # [m^2] equivalent frontal drag area Sum(Cd_x * A_x)
+  aero_ky_m2: 0.72207                # [m^2] equivalent lateral drag area Sum(Cd_y * A_y)
+  winter_resistance_2ms_n: 16.81     # [N] hydro 13.25 N + aero 3.56 N at V_ground = 2.0 m/s
+
+propulsion:
+  motor_model: "T-Motor MN3510 360KV"
+  prop_model: "T-Motor P15x5 CF"
+  prop_diameter_m: 0.381             # [m] 15 in
+  prop_pitch_in: 5.0                 # [in]
+  esc_model: "T-Motor AIR 40A"
+  esc_mode_default: "unidir"         # "unidir" (AIR 40A forward-only) | "bidir" (reversible ESC option)
+  motor_continuous_limit_a: 15.0     # [A] 180 s limit per motor (do NOT allow 40 A!)
+  motor_power_limit_w: 330.0         # [W] 180 s limit per motor
+  left_joint_name: "left_prop_joint" # SERVO1_FUNCTION=73 (ThrottleLeft)
+  right_joint_name: "right_prop_joint" # SERVO3_FUNCTION=74 (ThrottleRight)
+  left_mount_flu_m: [0.250, 0.375, 0.380]   # [m] port (+Y)
+  right_mount_flu_m: [0.250, -0.375, 0.380] # [m] starboard (-Y)
+  yaw_lever_arm_m: 0.375             # [m] d/2
+  pitch_lever_arm_m: 0.13809         # [m] z_prop - z_CG = 0.380 - 0.24191
+  static_max_thrust_per_motor_n: 18.63 # [N] 1900 gf at 6040 RPM, 22.2 V, 277.5 W
+  static_max_thrust_total_n: 37.27   # [N] 555 W both motors
+  winter_max_thrust_total_2ms_n: 29.38 # [N] after axial airflow + headwind correction
+  max_rpm: 6040
+  pwm_unidir_us:
+    min: 1000
+    trim: 1000
+    max: 2000
+  pwm_bidir_us:
+    min: 1100
+    trim: 1500
+    max: 1900
+
+energy:
+  battery_model: "2 x Tattu 6S 30Ah (TARBG4030K06S10X, parallel)"
+  nominal_voltage_v: 22.2            # [V] 6S
+  total_capacity_ah: 60.0            # [Ah]
+  nominal_energy_wh: 1332.0          # [Wh]
+  usable_fraction: 0.85              # [-] 15% reserve
+  usable_energy_wh: 1132.20          # [Wh]
+  battery_mass_kg: 3.76              # [kg] both packs
+  electronics_base_pi5_w: 28.333     # [W] baseline study (Pi5=12W + ZR10=4W + B535=4.6W + ESP=2W + GPS=1W + IMU=1W / 0.90 + 1W aux)
+  target_range_km: 30.0              # [km]
+  regulator_efficiency: 0.90         # [-]
+
+compute_and_vision:
+  # ECO-001: Raspberry Pi 5 -> NVIDIA Jetson Nano 4GB (JetPack 4.6)
+  compute_board: "NVIDIA Jetson Nano 4GB (JetPack 4.6 / L4T R32.7)"
+  power_supply_v: 5.0                # [V] compatible with Pololu D24V90F5 (5V / 5A)
+  power_supply_max_a: 4.0            # [A]
+  nvpmodel_modes_w: [5, 10]          # [W] 5W (2-core) | 10W (4-core) nominal modes
+  jetson_actual_mass_kg: null        # [UNVERIFIED] weigh board + heatsink + fan + cables before Phase 6
+  jetson_actual_power_w: null        # [UNVERIFIED] measure under live RTSP + YOLO26n + ROS 2 load
+  jetson_docker_ros_distro: "humble" # container image on Jetson Nano; host dev uses Ubuntu 22.04 native
+  # ECO-002: YOLO11n -> YOLO26n
+  yolo_model: "yolo26n.pt"           # [UNVERIFIED on JetPack 4.6 TRT 8.2] use host ONNX export + trtexec or JetPack4 Docker
+  yolo_fallback_model: "yolo11n.pt"  # fallback if any YOLO26 op fails on TRT 8.2
+  yolo_export_format: "engine"
+  yolo_precision: "fp16"
+  yolo_imgsz: 416                    # [px] chosen for 4 GB shared RAM edge budget
+  camera_model: "SIYI ZR10"
+  camera_mount_m: [0.420, 0.0, 0.43175] # [m] from stern X=0, centerline Y=0, bottom Z=0
+  camera_hfov_deg: 71.5              # [deg] 1x optical zoom
+  camera_vfov_deg: 43.6              # [deg] approximate 16:9 derived from HFOV=71.5 deg
+  camera_rtsp_url: "rtsp://192.168.144.25:8554/main.264" # verify H.265/H.264 on actual unit
+  range_mode_default: "monocular"    # "monocular" (water-plane + IMU) | "lidar_fusion"
+  lidar_fusion_optional: true
+
+control_navigation_safety:
+  cruise_speed_ms: 2.0               # [m/s] design nominal
+  eco_speed_ms: 1.5                  # [m/s] recommended for larger energy margin
+  wp_radius_m: 3.0                   # [m]
+  lookahead_min_m: 3.0               # [m] Pure Pursuit L_d min
+  lookahead_max_m: 8.0               # [m] Pure Pursuit L_d max
+  obstacle_clearance_min_m: 2.0      # [m] DWA minimum safe clearance
+  heading_pid_baseline:
+    kp: 0.25
+    ki: 0.05
+    kd: 0.02
+    ff: 0.20
+  speed_pid_baseline:
+    kp: 0.20
+    ki: 0.10
+    kd: 0.00
+  uart_protocol: "$AB,<seq>,<v_ms>,<hdg_rad>,<mode>*<CRC8>\\n"
+  uart_watchdog_timeout_ms: 500      # [ms] stop thrust on missing heartbeat
+  sitl_only_arming_check: 0          # SITL ONLY
+  hardware_required_arming_check: 1  # MUST be 1 on real Pixhawk hardware
+  ros2_topics:
+    camera_image: "/airboat/camera/image_raw"
+    camera_info: "/airboat/camera/camera_info"
+    lidar_scan: "/airboat/scan"
+    odom_mavros: "/mavros/local_position/odom"
+    odom_ekf: "/airboat/ekf/odom"
+    cmd_vel: "/mavros/setpoint_velocity/cmd_vel_unstamped"
+    detections: "/airboat/detections"
+    obstacles: "/airboat/obstacles"
