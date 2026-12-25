@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<!-- Gazebo Classic 11 display world. The boat pose comes from sim3dof_node; Gazebo does no boat physics. -->
+<sdf version="1.6">
+  <world name="airboat_demo">
+    <include><uri>model://sun</uri></include>
+    <gui><camera name="user_camera"><pose>20 -42 45 0 0.75 1.5708</pose></camera></gui>
+    <plugin name="gazebo_ros_state" filename="libgazebo_ros_state.so"><ros><namespace>/gazebo</namespace></ros></plugin>
+    <model name="water">
+      <static>true</static>
+      <pose>20 20 -0.06 0 0 0</pose>
+      <link name="link">
+        <visual name="w"><pose>0 0 0 0 0 0</pose><geometry><box><size>120 120 0.02</size></box></geometry><material><ambient>0.1 0.35 0.5 1</ambient><diffuse>0.1 0.35 0.5 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="airboat">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="link">
+        <visual name="pontoon_0"><pose>0 0.375 0.07 0 1.5707963 0</pose><geometry><cylinder><radius>0.11</radius><length>1.8</length></cylinder></geometry><material><ambient>0.05 0.05 0.06 1</ambient><diffuse>0.05 0.05 0.06 1</diffuse></material></visual>
+        <visual name="pontoon_1"><pose>0 -0.375 0.07 0 1.5707963 0</pose><geometry><cylinder><radius>0.11</radius><length>1.8</length></cylinder></geometry><material><ambient>0.05 0.05 0.06 1</ambient><diffuse>0.05 0.05 0.06 1</diffuse></material></visual>
+        <visual name="box"><pose>-0.1 0 0.25 0 0 0</pose><geometry><box><size>0.56 0.24 0.13</size></box></geometry><material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.9 0.9 0.9 1</diffuse></material></visual>
+        <visual name="panel"><pose>0.1 0 0.34 0 0 0</pose><geometry><box><size>1.0 0.7 0.02</size></box></geometry><material><ambient>0.05 0.1 0.45 1</ambient><diffuse>0.05 0.1 0.45 1</diffuse></material></visual>
+        <visual name="prop_0"><pose>-0.65 0.375 0.38 0 1.5707963 0</pose><geometry><cylinder><radius>0.19</radius><length>0.02</length></cylinder></geometry><material><ambient>0.9 0.5 0.05 1</ambient><diffuse>0.9 0.5 0.05 1</diffuse></material></visual>
+        <visual name="prop_1"><pose>-0.65 -0.375 0.38 0 1.5707963 0</pose><geometry><cylinder><radius>0.19</radius><length>0.02</length></cylinder></geometry><material><ambient>0.9 0.5 0.05 1</ambient><diffuse>0.9 0.5 0.05 1</diffuse></material></visual>
+        <visual name="bow"><pose>0.95 0 0.25 0 0 0</pose><geometry><box><size>0.15 0.1 0.1</size></box></geometry><material><ambient>0.9 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="obstacle_0">
+      <static>true</static>
+      <pose>20 0 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><pose>0 0 0 0 0 0</pose><geometry><cylinder><radius>0.3</radius><length>0.8</length></cylinder></geometry><material><ambient>0.85 0.1 0.05 1</ambient><diffuse>0.85 0.1 0.05 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="obstacle_1">
+      <static>true</static>
+      <pose>40 22 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><pose>0 0 0 0 0 0</pose><geometry><cylinder><radius>0.6</radius><length>0.8</length></cylinder></geometry><material><ambient>0.85 0.1 0.05 1</ambient><diffuse>0.85 0.1 0.05 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="obstacle_2">
+      <static>true</static>
+      <pose>18 40 0.4 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><pose>0 0 0 0 0 0</pose><geometry><cylinder><radius>0.5</radius><length>0.8</length></cylinder></geometry><material><ambient>0.85 0.1 0.05 1</ambient><diffuse>0.85 0.1 0.05 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="waypoint_1">
+      <static>true</static>
+      <pose>40 0 0 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><pose>0 0 0 0 0 0</pose><geometry><cylinder><radius>1.0</radius><length>0.02</length></cylinder></geometry><material><ambient>0.1 0.8 0.2 1</ambient><diffuse>0.1 0.8 0.2 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="waypoint_2">
+      <static>true</static>
+      <pose>40 40 0 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><pose>0 0 0 0 0 0</pose><geometry><cylinder><radius>1.0</radius><length>0.02</length></cylinder></geometry><material><ambient>0.1 0.8 0.2 1</ambient><diffuse>0.1 0.8 0.2 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="waypoint_3">
+      <static>true</static>
+      <pose>0 40 0 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><pose>0 0 0 0 0 0</pose><geometry><cylinder><radius>1.0</radius><length>0.02</length></cylinder></geometry><material><ambient>0.1 0.8 0.2 1</ambient><diffuse>0.1 0.8 0.2 1</diffuse></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>
